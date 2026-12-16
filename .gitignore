@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+
+# Recepten horen niet in deze repo (zie README: RECIPES_DIR)
+/recepten-content/

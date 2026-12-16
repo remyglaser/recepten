@@ -1,0 +1,51 @@
+{
+  "name": "recepten.remyglaser.nl",
+  "author": "Remy Glaser",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run format && npm run build:css && concurrently -k -n server,client,css \"tsx watch src/server/index.tsx\" \"npm:watch:client\" \"npm:watch:css\"",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run build:client && npm run build:css",
+    "build:client": "esbuild src/client/recipe.ts src/client/overview.ts --bundle --minify --format=esm --target=es2022 --outdir=dist/client",
+    "watch:client": "esbuild src/client/recipe.ts src/client/overview.ts --bundle --format=esm --target=es2022 --outdir=dist/client --watch=forever",
+    "build:css": "sass --no-source-map --style=compressed --quiet-deps --silence-deprecation=import --load-path=node_modules src/styles/recept.scss dist/client/style.css",
+    "watch:css": "sass --watch --quiet-deps --silence-deprecation=import --load-path=node_modules src/styles/recept.scss dist/client/style.css",
+    "start": "node dist/server/index.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "migrate": "tsx scripts/migrate-legacy.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "bootstrap": "^5.3.9",
+    "gray-matter": "^4.0.3",
+    "hono": "^4.13.22",
+    "markdown-it": "^15.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.10",
+    "@types/turndown": "^5.0.6",
+    "concurrently": "^10.0.7",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "node-html-parser": "^9.0.7",
+    "prettier": "^3.10.3",
+    "sass": "^1.108.2",
+    "tsx": "^4.23.15",
+    "turndown": "^7.2.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

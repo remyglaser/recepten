@@ -1,0 +1,182 @@
+// Recepten: Bootstrap 5 met de leesbare stijl van het oorspronkelijke recept.css.
+//
+// De oorspronkelijke waarden worden zoveel mogelijk als Bootstrap-variabelen
+// gezet, zodat ook alle Bootstrap-componenten (knoppen, kaarten, formulieren)
+// dezelfde typografie en kleuren krijgen.
+
+// ---- Typografie (recept.css: font-size 18px, line-height 1.6, systeemlettertype) ----
+$font-family-sans-serif:
+  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+  sans-serif;
+$font-size-base: 1.125rem; // 18px
+$line-height-base: 1.6;
+$headings-line-height: 1.2; // h1-h3 in recept.css
+$headings-font-weight: 600;
+
+// ---- Kleuren (recept.css: tekst #444 op #eee, links #07a) ----
+$primary: #07a;
+$body-color: #444;
+$body-bg: #eee;
+$link-color: $primary;
+$link-hover-color: $primary;
+$link-decoration: none;
+$link-hover-decoration: none;
+
+// Donkere modus: dezelfde rust, omgekeerd.
+$body-color-dark: #d4d4d4;
+$body-bg-dark: #1b1d1f;
+$link-color-dark: #4db6ea;
+$link-hover-color-dark: #4db6ea;
+
+// ---- Layout ----
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1200px,
+);
+$card-border-radius: 0.75rem;
+
+// ---- Formulieren ----
+$form-check-input-bg: #fff; // standaard gelijk aan $body-bg, dan valt de checkbox weg
+
+@import "bootstrap/scss/bootstrap";
+
+// ---- Eigen aanvullingen: wat Bootstrap niet via variabelen kan ----
+
+// recept.css: body max-width 800px.
+.recipe {
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+// recept.css: tekstblokken maximaal 620px breed, gecentreerd, uitgevulde alinea's.
+.recipe-prose {
+  :where(p, h1, h2, h3, h4, h5, ul, ol) {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  p {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  h2 {
+    margin-top: 2rem;
+  }
+
+  h3 {
+    margin-top: 1.5rem;
+    font-size: $h4-font-size;
+  }
+
+  // Niet op de breadcrumb: die staat horizontaal, dus marge zou items laten verspringen.
+  li + li:not(.breadcrumb-item) {
+    margin-top: 0.25rem;
+  }
+
+  // recept.css: links met een lijn eronder die bij hover verdwijnt.
+  a:not(.btn) {
+    border-bottom: 1px solid var(--bs-link-color);
+
+    &:hover {
+      border-bottom-color: transparent;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// Ingrediënten en stappen met een checkbox (zie checklistRule in markdown.ts).
+.check-row {
+  display: flex;
+  align-items: baseline;
+
+  // Onzichtbare tekstregel: houdt het stapnummer uitgelijnd, ook als de stap verborgen is.
+  &::before {
+    content: "\200b";
+  }
+
+  .form-check-input {
+    position: relative;
+    top: 0.15em;
+    flex-shrink: 0;
+    margin: 0 0.6em 0 0;
+  }
+}
+
+.check-body {
+  flex: 1;
+  min-width: 0;
+}
+
+ul:has(> .ingredient) {
+  padding-left: 0;
+  list-style: none;
+}
+
+// Een afgevinkte stap verdwijnt; nummer en checkbox blijven staan om hem terug te halen.
+.step > .check-row > .form-check-input:checked + .check-body {
+  display: none;
+}
+
+// Hoeveelheden die meeschalen met het aantal personen.
+.hoeveelheid {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.servings-bar {
+  max-width: 620px;
+  margin-inline: auto;
+  background-color: var(--bs-body-bg);
+
+  // Op kleine schermen blijft de personenkeuze bovenaan staan tijdens het koken.
+  @include media-breakpoint-down(md) {
+    position: sticky;
+    top: 0;
+    z-index: $zindex-sticky;
+  }
+}
+
+.servings-control {
+  max-width: 22rem;
+
+  input {
+    max-width: 5rem;
+  }
+}
+
+.recipe-card-img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card {
+  transition:
+    box-shadow 0.15s ease-in-out,
+    transform 0.15s ease-in-out;
+
+  &:has(.stretched-link:hover) {
+    box-shadow: $box-shadow !important;
+    transform: translateY(-2px);
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 12pt;
+  }
+
+  main.container {
+    max-width: none;
+    padding: 0;
+  }
+}
