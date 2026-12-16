@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createMarkdown } from "./markdown.js";
+import { createMarkdown, parseAmountToken } from "./markdown.js";
 
 const render = (source: string) =>
   createMarkdown().render(source, { servings: 4, mediaBase: "/media/" });
@@ -23,5 +23,20 @@ describe("checkboxes", () => {
     expect(count(html, '<li class="step">')).toBe(2);
     expect(count(html, 'type="checkbox"')).toBe(2);
     expect(html).toContain('aria-label="Stap 2 ');
+  });
+});
+
+describe("parseAmountToken", () => {
+  it.each([
+    ["{1½ tl}", "1½", "tl"],
+    ["{1 ½ tl}", "1½", "tl"],
+    ["{½ el}", "½", "el"],
+    ["{250 g}", "250", "g"],
+    ["{1,5 tl}", "1,5", "tl"],
+    ["{.5 tl}", ".5", "tl"],
+    ["{3/5}", "3/5", ""],
+    ["{2 blikken}", "2", "blikken"],
+  ])("splits %s into value and unit", (token, value, unit) => {
+    expect(parseAmountToken(token)).toEqual({ value, unit });
   });
 });

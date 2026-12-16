@@ -13,9 +13,10 @@ export type RenderEnv = {
 /**
  * Hoeveelheid die meeschaalt: `{250 g}`, `{½ tl}`, `{3/5}`, `{2 blikken}`.
  * Groep 1 = waarde, groep 2 = (optionele) eenheid.
+ * Breuktekens staan vooraan, anders wordt `1½ tl` gelezen als `1` met eenheid `½ tl`.
  */
 const AMOUNT_RE =
-  /^\{\s*(\d*[.,]?\d+(?:\s*\/\s*\d+)?|\d*\s*[¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])\s*([^{}\n]*?)\s*\}/u;
+  /^\{\s*(\d*\s*[¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d*[.,]?\d+(?:\s*\/\s*\d+)?)\s*([^{}\n]*?)\s*\}/u;
 
 /** Parseert alleen de inhoud van een `{...}`-hoeveelheid, voor hergebruik in scripts. */
 export function parseAmountToken(
